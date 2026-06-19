@@ -1,0 +1,93 @@
+/* ページ全体の基本設定 */
+body {
+    margin: 0; /* ブラウザ標準の余白を削除 */
+    color: #fff; /* 文字色を白に設定 */
+    font-family: system-ui, sans-serif; /* OS標準フォントを使用 */
+    background: #040814; /* 背景色 */
+    min-height: 100vh; /* 画面の高さ以上を確保 */
+}
+
+/* 背景用のグラデーションレイヤー */
+.bg {
+    position: fixed; /* スクロールしても固定 */
+    inset: 0; /* 上下左右を0にして全画面表示 */
+    background:
+        radial-gradient(circle at top, #163d8a 0%, transparent 35%), /* 上部の光のような円形グラデーション */
+        linear-gradient(135deg, #040814, #0b1630, #091f4d); /* メイン背景のグラデーション */
+    z-index: -1; /* コンテンツの背面に配置 */
+}
+
+/* ヘッダー部分 */
+header {
+    text-align: center; /* 中央揃え */
+    padding: 50px 20px; /* 内側余白 */
+}
+
+/* メインタイトル */
+h1 {
+    font-size: 4rem; /* 大きな文字サイズ */
+    letter-spacing: 10px; /* 文字間隔を広げる */
+    margin: 0; /* 外側余白を削除 */
+}
+
+/* 検索エリア */
+.search {
+    display: flex; /* 横並び */
+    justify-content: center; /* 中央配置 */
+    gap: 10px; /* 要素間の余白 */
+    padding: 20px; /* 内側余白 */
+    flex-wrap: wrap; /* 画面が狭い時に折り返し */
+}
+
+/* 入力フォーム */
+input {
+    width: min(700px, 80vw); /* 最大700px、画面幅の80%まで */
+    padding: 16px; /* 内側余白 */
+    border-radius: 40px; /* 丸みを付ける */
+    border: 1px solid rgba(255, 255, 255, .2); /* 半透明の枠線 */
+    background: rgba(255, 255, 255, .08); /* 半透明背景 */
+    color: white; /* 入力文字色 */
+}
+
+/* ボタン */
+button {
+    padding: 16px 28px; /* 内側余白 */
+    border: none; /* 枠線なし */
+    border-radius: 40px; /* 丸いボタン */
+    cursor: pointer; /* ホバー時にポインター表示 */
+}
+
+/* 検索結果エリア */
+#results {
+    padding: 30px; /* 内側余白 */
+    display: grid; /* グリッドレイアウト */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* 自動で列数調整 */
+    gap: 20px; /* カード間の余白 */
+}
+
+/* 結果カード */
+.card {
+    background: rgba(255, 255, 255, .08); /* 半透明背景 */
+    backdrop-filter: blur(12px); /* ガラス風ぼかし効果 */
+    border: 1px solid rgba(255, 255, 255, .1); /* 薄い枠線 */
+    border-radius: 18px; /* 角を丸くする */
+    padding: 16px; /* 内側余白 */
+    transition: .25s; /* アニメーション時間 */
+}
+
+/* カードにマウスを乗せた時 */
+.card:hover {
+    transform: translateY(-6px); /* 少し上に浮かせる */
+}
+
+/* カード内の画像 */
+.card img {
+    width: 100%; /* 横幅いっぱい */
+    border-radius: 12px; /* 角丸 */
+}
+
+/* 音声プレーヤー */
+audio {
+    width: 100%; /* 横幅いっぱい */
+    margin-top: 10px; /* 上に余白 */
+}
